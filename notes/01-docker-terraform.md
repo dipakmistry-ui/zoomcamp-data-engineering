@@ -66,15 +66,15 @@ Code:
 
 ## Problems I hit
 
-| Date | What went wrong | Cause | Fix |
-| --- | --- | --- | --- |
-| | | | |
+|Date|What went wrong|Cause|Fix|
+|-|-|-|-|
+| 2026-12-10|`git push` was rejected|GitHub had a commit my PC didn't|`git pull --rebase`, then `git push`|
 
 ## Decisions
 
-| Date | I chose | Instead of | Because |
-| --- | --- | --- | --- |
-| | | | |
+|Date|I chose|Instead of|Because|
+|-|-|-|-|
+|||||
 
 ## Homework
 
@@ -82,6 +82,7 @@ Code:
 
 ## Explain it without notes
 
-- [ ] Docker in one minute, to someone who does not code
-- [ ] How two containers talk to each other
-- [ ] Why infrastructure as code beats clicking in the console
+* \[ ] Docker in one minute, to someone who does not code
+* \[ ] How two containers talk to each other
+* \[ ] Why infrastructure as code beats clicking in the console
+
