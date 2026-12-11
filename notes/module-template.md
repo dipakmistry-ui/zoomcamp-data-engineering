@@ -2,7 +2,17 @@
 
 [Back to index](../README.md) · Started DATE
 
-Sources: [video]() · [course notes]()
+## Overview
+
+<!-- One or two sentences: in this module, I ... -->
+
+## Topics Covered
+
+-
+
+## Sources
+
+ [video]() · [course notes]()
 
 ## Summary
 

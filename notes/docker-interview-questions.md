@@ -2,11 +2,11 @@
 
 [Back to index](../README.md) · [Docker notes](docker-notes.md) · [Module 1 questions](01-docker-terraform.md)
 
-Interview practice, based on a 150-question set by **@abhi_techhub**. The page images are theirs; click a page to open it. The answers, corrections and data engineering examples below were drafted with AI help (see [AI_NOTES.md](../AI_NOTES.md)).
+## Overview
 
-Many of the 150 repeat each other, and some are about running large systems rather than building data pipelines. So this page starts with the 15 to know first.
+Interview practice for Docker, based on a 150-question set by **@abhi_techhub**, whose page images these are. Many of the 150 repeat each other, and some are about running large systems rather than building data pipelines, so this page starts with the 15 to know first. The answers, corrections and data engineering examples were drafted with AI help (see [AI_NOTES.md](../AI_NOTES.md)).
 
-## Contents
+## Topics Covered
 
 - [How to practise](#how-to-practise)
 - [The 15 to know first](#the-15-to-know-first)

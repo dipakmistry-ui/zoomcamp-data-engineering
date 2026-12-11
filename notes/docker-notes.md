@@ -2,31 +2,34 @@
 
 [Back to index](../README.md) · [Module 1 questions](01-docker-terraform.md)
 
-Reference notes for the Docker half of Module 1, in the order of the [workshop video](https://www.youtube.com/watch?v=lP8xXebHmuE).
+## Overview
 
-**Sources**
-- Explanations and code adapted from the [Data Engineering Zoomcamp 2026 notes](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/01-docker-terraform/docker-sql) by DataTalks.Club. Commands are changed to PowerShell.
-- Picture pages by **Qa_insights** (Instagram), cropped from screenshots.
-- Merged and corrected with AI help: see [AI_NOTES.md](../AI_NOTES.md).
+Reference notes for the Docker half of Module 1, in the order of the [workshop video](https://www.youtube.com/watch?v=lP8xXebHmuE). They go from a first container to a Python script that loads 1.4 million taxi trips into Postgres, run with Docker Compose. Commands are in PowerShell.
 
 **How to read it:** "PowerShell" blocks run on my laptop. "Inside the container" blocks are Linux commands. "Course solution" sections stay closed until I have tried my own version.
 
-## Contents
+## Topics Covered
 
-1. [What Docker is](#1-what-docker-is)
-2. [Images and containers](#2-images-and-containers)
-3. [Volumes](#3-volumes)
-4. [Python environments with uv](#4-python-environments-with-uv)
-5. [Building an image](#5-building-an-image)
-6. [Postgres in Docker](#6-postgres-in-docker)
-7. [Loading the taxi data](#7-loading-the-taxi-data)
-8. [Networks and pgAdmin](#8-networks-and-pgadmin)
-9. [Running the load in Docker](#9-running-the-load-in-docker)
-10. [Docker Compose](#10-docker-compose)
-11. [SQL refresher](#11-sql-refresher)
-12. [Troubleshooting](#12-troubleshooting)
-13. [Cleaning up](#13-cleaning-up)
-14. [Changes from the course](#14-changes-from-the-course)
+- [What Docker is](#1-what-docker-is)
+- [Images and containers](#2-images-and-containers)
+- [Volumes](#3-volumes)
+- [Python environments with uv](#4-python-environments-with-uv)
+- [Building an image](#5-building-an-image)
+- [Postgres in Docker](#6-postgres-in-docker)
+- [Loading the taxi data](#7-loading-the-taxi-data)
+- [Networks and pgAdmin](#8-networks-and-pgadmin)
+- [Running the load in Docker](#9-running-the-load-in-docker)
+- [Docker Compose](#10-docker-compose)
+- [SQL refresher](#11-sql-refresher)
+- [Troubleshooting](#12-troubleshooting)
+- [Cleaning up](#13-cleaning-up)
+- [Changes from the course](#14-changes-from-the-course)
+
+## Sources
+
+- Explanations and code adapted from the [Data Engineering Zoomcamp 2026 notes](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/01-docker-terraform/docker-sql) by DataTalks.Club. Commands are changed to PowerShell.
+- Picture pages by **Qa_insights** (Instagram), cropped from screenshots.
+- Merged and corrected with AI help: see [AI_NOTES.md](../AI_NOTES.md).
 
 ## 1. What Docker is
 

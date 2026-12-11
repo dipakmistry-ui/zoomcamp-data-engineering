@@ -2,7 +2,24 @@
 
 [Back to index](../README.md) · Started 9 December 2026
 
-Sources: [workshop video](https://www.youtube.com/watch?v=lP8xXebHmuE) · [course notes](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/01-docker-terraform)
+## Overview
+
+In this module, I run software in Docker containers, load the NYC taxi data into Postgres with a Python script, connect the services with Docker Compose, and create Google Cloud resources with Terraform. This page holds my own answers; the reference notes are in [Docker and Postgres notes](docker-notes.md).
+
+## Topics Covered
+
+- Docker images and containers, and why containers are stateless
+- Sharing files and keeping data with bind mounts and volumes
+- Isolated Python environments with `uv`
+- Building my own image with a Dockerfile
+- Running Postgres in Docker and connecting with `pgcli`
+- Loading the NYC taxi data into Postgres in chunks
+- Docker networks, pgAdmin and Docker Compose
+- Terraform's `init`, `plan`, `apply` and `destroy` workflow
+
+## Sources
+
+ [workshop video](https://www.youtube.com/watch?v=lP8xXebHmuE) · [course notes](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/cohorts/2026/01-docker-terraform)
 
 ## Summary
 
