@@ -6,6 +6,51 @@ I write the code myself and use AI to review it. See [AI_NOTES.md](AI_NOTES.md).
 
 My own pipeline project: [gcp-data-pipeline](https://github.com/dipakmistry-ui/gcp-data-pipeline)
 
+## How my tools fit together
+
+```mermaid
+flowchart LR
+    subgraph PC["My Windows PC"]
+        direction TB
+        VSC["VS Code"] --> PS["PowerShell"]
+        PS --> GIT["Git"]
+        PS --> UV["uv + Python"]
+        PS --> DD["Docker Desktop<br/>(runs on WSL 2)"]
+        PS --> TF["Terraform"]
+    end
+    subgraph DOCKER["Linux containers"]
+        direction TB
+        UB["Ubuntu + Bash"]
+        PG[("Postgres")]
+        PGA["pgAdmin"]
+        PGA -- queries --> PG
+    end
+    subgraph ONLINE["Online"]
+        direction TB
+        GH["GitHub"]
+        GCP["Google Cloud"]
+    end
+    GIT -- push and pull --> GH
+    DD -- runs --> DOCKER
+    UV -- loads data into --> PG
+    TF -- creates --> GCP
+```
+
+I type commands in **PowerShell**, inside **VS Code**. **Git** saves my work to **GitHub**. **uv** runs my Python scripts, which load data into **Postgres**. Postgres runs in a **Docker** container, a small **Linux** system that Docker Desktop runs through **WSL 2**. **Terraform** will create my resources on **Google Cloud**.
+
+| Tool | What it does for me |
+| --- | --- |
+| [VS Code](notes/tools.md#vs-code) | Where I write code and notes, and run commands |
+| [PowerShell](notes/tools.md#powershell) | The Windows shell I type commands into |
+| [Git](notes/tools.md#git) and [GitHub](notes/tools.md#github) | Save every change, and keep it online |
+| [Python](notes/tools.md#python), [uv](notes/tools.md#uv) and [pandas](notes/tools.md#pandas) | Write and run pipeline scripts, each project with its own packages |
+| [Docker](notes/tools.md#docker) and [Docker Compose](notes/tools.md#docker-compose) | Run software in containers, the same anywhere |
+| [WSL 2](notes/tools.md#wsl-2), [Ubuntu](notes/tools.md#ubuntu) and [Bash](notes/tools.md#bash) | The Linux side: where containers run, and how they are driven |
+| [Postgres](notes/tools.md#postgres), [pgcli](notes/tools.md#pgcli) and [pgAdmin](notes/tools.md#pgadmin) | A database to load data into, and two ways to look at it |
+| [Google Cloud](notes/tools.md#google-cloud), [gcloud](notes/tools.md#google-cloud-cli-gcloud) and [Terraform](notes/tools.md#terraform) | Where the pipeline will run, how I sign in, and how its resources are created from code |
+
+More on each, and why it matters in data engineering: [The tools I use](notes/tools.md).
+
 ## Progress
 
 | Module | Notes | Homework | Status |
