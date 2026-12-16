@@ -45,6 +45,8 @@ In this module, I run software in Docker containers, load the NYC taxi data into
 
 ## Building an image (44:16)
 
+Reference: [Dockerizing the pipeline](dockerizing-the-pipeline.md)
+
 **What does each line of my Dockerfile do, and why is it in that order?**
 
 Code:
