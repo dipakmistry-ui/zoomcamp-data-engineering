@@ -26,3 +26,8 @@ Part of Module 1 of the Data Engineering Zoomcamp ([course notes](https://github
 ## What I'd do differently
 
 <!-- For example: a clear message instead of an IndexError. -->
+
+## Reference
+
+- Course notes: [Virtual Environments and Data Pipelines](https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2026/01-docker-terraform/docker-sql/02-virtual-environment.md) (DataTalks.Club)
+- My notes on the same topic, in PowerShell: [Python environments with uv](../../notes/docker-notes.md#4-python-environments-with-uv)
