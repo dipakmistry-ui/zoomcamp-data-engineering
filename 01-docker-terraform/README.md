@@ -1,6 +1,6 @@
 # Module 1: Docker and Terraform
 
-[Back to index](../README.md) · Started 9 December 2026
+[Back to index](../README.md) · [Reference notes](docker-notes.md) · [My code](pipeline/) · Started 9 December 2026
 
 ## Overview
 
@@ -45,7 +45,7 @@ In this module, I run software in Docker containers, load the NYC taxi data into
 
 ## Building an image (44:16)
 
-Reference: [Dockerizing the pipeline](dockerizing-the-pipeline.md)
+Reference: [Building an image](docker-notes.md#5-building-an-image)
 
 **What does each line of my Dockerfile do, and why is it in that order?**
 

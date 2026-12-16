@@ -1,6 +1,6 @@
 # Docker interview questions
 
-[Back to index](../README.md) · [Docker notes](docker-notes.md) · [Module 1 questions](01-docker-terraform.md)
+[Back to index](../README.md) · [Docker notes](../01-docker-terraform/docker-notes.md) · [Module 1 questions](../01-docker-terraform/README.md)
 
 ## Overview
 

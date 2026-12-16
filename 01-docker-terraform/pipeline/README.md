@@ -1,7 +1,7 @@
 # Pipeline: a first data pipeline
 
 A script that takes a day number, makes a small table with pandas and saves it as a Parquet file.
-Part of Module 1 of the Data Engineering Zoomcamp ([course notes](https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/01-docker-terraform/02-virtual-environment.md)).
+Part of Module 1 of the Data Engineering Zoomcamp ([course notes](https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2026/01-docker-terraform/docker-sql/02-virtual-environment.md)).
 
 ## Run it
 
@@ -30,4 +30,4 @@ Part of Module 1 of the Data Engineering Zoomcamp ([course notes](https://github
 ## Reference
 
 - Course notes: [Virtual Environments and Data Pipelines](https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2026/01-docker-terraform/docker-sql/02-virtual-environment.md) (DataTalks.Club)
-- My notes on the same topic, in PowerShell: [Python environments with uv](../../notes/docker-notes.md#4-python-environments-with-uv)
+- My notes on the same topic, in PowerShell: [Python environments with uv](../docker-notes.md#4-python-environments-with-uv)

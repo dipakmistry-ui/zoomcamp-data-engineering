@@ -1,6 +1,6 @@
 # Docker and Postgres notes
 
-[Back to index](../README.md) · [Module 1 questions](01-docker-terraform.md)
+[Back to index](../README.md) · [Module 1 questions](README.md)
 
 ## Overview
 
@@ -236,6 +236,19 @@ uv run python pipeline.py 10
 
 <img src="images/docker/05-dockerfile.png" width="420" alt="Docker notes page 5: Dockerfile instructions and the build process">
 
+In this lesson, I put `pipeline.py` and everything it needs into an image, so it runs the same on any computer, without uv or pandas installed.
+
+**Two ways to write the Dockerfile**
+
+| | With pip | With uv |
+| --- | --- | --- |
+| How packages get in | `pip install pandas pyarrow` | Copies `pyproject.toml` and `uv.lock`, then runs `uv sync --locked` |
+| Package versions | Whatever is newest on the day of the build | Exactly those in `uv.lock` |
+| Rebuild after editing code | Fast, by luck of the order | Fast, by design: dependencies are installed before the code is copied |
+| Use it for | Seeing how a Dockerfile works | Real projects |
+
+The uv version is the one to learn. Because of `uv.lock`, the image gets exactly the package versions I tested with: that is what "reproducible" means.
+
 | Instruction | What it does |
 | --- | --- |
 | `FROM` | Image to start from |
@@ -293,11 +306,23 @@ docker build -t test:pandas .
 docker run -it --rm test:pandas 10
 ```
 
-In `test:pandas`, `test` is the image name and `pandas` is the tag. With no tag, Docker uses `latest`.
+| Part | Meaning |
+| --- | --- |
+| `-t test:pandas` | Names the image `test`, with the tag `pandas`. With no tag, Docker uses `latest` |
+| `.` | Build from this folder |
+| `--rm` | Delete the container when it finishes |
+| `10` | Comes after the image name, so it is passed to the script as `sys.argv[1]` |
 
-> **Why the order matters:** Docker reuses each step until something changes, then redoes everything after it. Page 5 copies all the code before installing, so any edit reinstalls every package.
+> **Why the order matters:** Docker saves each step as a **layer**, and reuses them until it reaches a step whose files changed, then redoes everything after it. So copy the dependency files and install first, and copy the code last. Page 5 does it the other way round, so any edit reinstalls every package.
 
-> **Where did the Parquet file go?** Into the container, so `--rm` deletes it. Saving it to my laptop needs a bind mount.
+**What the course page gets wrong or leaves out**
+
+| The page | Problem | Fix |
+| --- | --- | --- |
+| `docker run -it test:pandas some_number` | The script does `int(sys.argv[1])`, so text gives a `ValueError` | Pass a number, such as `10` |
+| No `--rm` | Every run leaves a stopped container behind | Add `--rm` |
+| Says nothing about the output | The Parquet file is written inside the container, and deleted with it | Share a folder: `docker run -it --rm -v "${PWD}:/app" test:pandas 10` |
+| Python 3.13.10 in one recipe, 3.13.11 in the other | Inconsistent | Use `3.13.11` in both |
 
 ## 6. Postgres in Docker
 
